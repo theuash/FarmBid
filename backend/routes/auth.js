@@ -103,6 +103,8 @@ router.post('/login', [
         email: user.email,
         name: user.name,
       },
+      JWT_SECRET,
+      { expiresIn: JWT_EXPIRES_IN },
     );
 
     // Return user data (exclude password)

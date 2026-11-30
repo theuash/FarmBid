@@ -13,8 +13,7 @@ const farmerSchema = new mongoose.Schema({
   email: {
     type: String,
     lowercase: true,
-    unique: true,
-    sparse: true // Allow null/missing values while keeping uniqueness for others
+    required: false
   },
   password: {
     type: String,
@@ -60,6 +59,10 @@ const farmerSchema = new mongoose.Schema({
   upiVerified: {
     type: Boolean,
     default: false
+  },
+  upiId: {
+    type: String,
+    default: ''
   },
   landVerified: {
     type: Boolean,

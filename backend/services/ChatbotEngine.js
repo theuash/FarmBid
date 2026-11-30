@@ -201,30 +201,40 @@ class ChatbotEngine {
         break;
 
       case 'FARMER_REG_UPI':
-        if (text.includes('@')) {
-          const result = await verifyUPI(text);
-          if (result.success) {
-            let farmer = await findFarmerByPhone(phoneKey);
-            if (!farmer) {
-              const count = await Farmer.countDocuments();
-              farmer = new Farmer({
-                code: `F${String(count + 1).padStart(3, '0')}`,
-                name: session.tempData.name || 'Chatbot User',
-                phone: phoneKey,
-                upiId: text,
-                aadhaarVerified: false,
-                upiVerified: true,
-                language: session.language === 'kn' ? 'Kannada' : 'English'
-              });
-              await farmer.save();
+        try {
+          if (text.includes('@')) {
+            const result = await verifyUPI(text);
+            if (result.success) {
+              let farmer = await findFarmerByPhone(phoneKey);
+              if (!farmer) {
+                const count = await Farmer.countDocuments();
+                farmer = new Farmer({
+                  code: `F${String(count + 1).padStart(3, '0')}`,
+                  name: session.tempData.name || 'Chatbot User',
+                  phone: phoneKey,
+                  upiId: text,
+                  aadhaarVerified: false,
+                  upiVerified: true,
+                  language: session.language === 'kn' ? 'Kannada' : 'English'
+                });
+                await farmer.save();
+              } else {
+                // Update existing farmer's UPI
+                farmer.upiId = text;
+                farmer.upiVerified = true;
+                await farmer.save();
+              }
+              session.state = 'FARMER_MAIN';
+              response = messages[session.language].reg_success + "\n\n" + messages[session.language].farmer_menu;
+            } else {
+              response = (session.language === 'kn' ? "ತಪ್ಪಾದ UPI. " : "Invalid UPI. ") + messages[session.language].reg_upi;
             }
-            session.state = 'FARMER_MAIN';
-            response = messages[session.language].reg_success + "\n\n" + messages[session.language].farmer_menu;
           } else {
-            response = (session.language === 'kn' ? "ತಪ್ಪಾದ UPI. " : "Invalid UPI. ") + messages[session.language].reg_upi;
+            response = messages[session.language].reg_upi;
           }
-        } else {
-          response = messages[session.language].reg_upi;
+        } catch (err) {
+          console.error('[Chatbot] Registration Error:', err);
+          response = messages[session.language].connection_error || "Error processing registration. Try again.";
         }
         break;
 

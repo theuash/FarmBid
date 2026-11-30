@@ -6,4 +6,6 @@ const razorpay = new Razorpay({
   key_secret: process.env.RAZORPAY_KEY_SECRET || 'YourKeySecretHere',
 });
 
+console.log('💳 Razorpay initialized with Key ID:', process.env.RAZORPAY_KEY_ID ? `${process.env.RAZORPAY_KEY_ID.substring(0, 8)}...` : 'MISSING');
+
 module.exports = razorpay;

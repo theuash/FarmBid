@@ -10,17 +10,25 @@ exports.createOrder = async (req, res) => {
     const { amount } = req.body;
     const userId = req.user.userId;
     
-    if (!amount || !userId) {
-      return res.status(400).json({ success: false, message: 'Amount is required' });
+    console.log(`[Payment] Create Order request from ${userId} for ${amount} INR`);
+
+    if (!amount || isNaN(amount) || parseFloat(amount) <= 0) {
+      return res.status(400).json({ success: false, message: 'Valid amount is required' });
+    }
+
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'User not authenticated' });
     }
 
     const options = {
-      amount: Math.round(parseFloat(amount) * 100), // Razorpay strictly expects an integer in paise (INR)
+      amount: Math.round(parseFloat(amount) * 100), // convert to paise
       currency: 'INR',
       receipt: `receipt_order_${Date.now()}`,
     };
 
+    console.log('[Payment] Calling Razorpay SDK with options:', options);
     const order = await razorpay.orders.create(options);
+    console.log('[Payment] Razorpay Order Success:', order.id);
 
     res.status(200).json({
       success: true,
@@ -29,8 +37,12 @@ exports.createOrder = async (req, res) => {
       currency: order.currency
     });
   } catch (error) {
-    console.error('Error creating Razorpay order:', error);
-    res.status(500).json({ error: 'Internal Server Error' });
+    console.error('CRITICAL Error creating Razorpay order:', error);
+    res.status(500).json({ 
+      success: false,
+      error: 'Failed to initiate payment',
+      details: error.message || 'Razorpay initialization failed'
+    });
   }
 };
 
@@ -45,7 +57,15 @@ exports.verifyPayment = async (req, res) => {
     } = req.body;
     const userId = req.user.userId;
 
-    const secret = process.env.RAZORPAY_KEY_SECRET || 'YourKeySecretHere';
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({ success: false, message: 'Missing payment verification details' });
+    }
+
+    const secret = process.env.RAZORPAY_KEY_SECRET;
+    if (!secret) {
+      console.error('CRITICAL: RAZORPAY_KEY_SECRET is not defined in environment variables');
+      return res.status(500).json({ success: false, message: 'Payment configuration error' });
+    }
 
     // 5. SECURITY: Verify signature to prevent fake payments
     const body = razorpay_order_id + "|" + razorpay_payment_id;
