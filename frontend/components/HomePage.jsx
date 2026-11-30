@@ -264,7 +264,7 @@ export default function HomePage() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-emerald-950/10 to-slate-950 text-white overflow-x-hidden relative">
+    <div className="min-h-screen bg-gradient-to-br from-black via-green-950/15 to-black text-white overflow-x-hidden relative">
       {/* Preloader */}
       <AnimatePresence>
         {!isLoaded && (
@@ -274,8 +274,8 @@ export default function HomePage() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950"
           >
             <div className="text-center">
-              <motion.div className="preloader-circle w-24 h-24 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full mx-auto" />
-              <motion.p className="preloader-text text-emerald-400 font-mono text-2xl tracking-[0.3em] mt-6">
+              <motion.div className="preloader-circle w-24 h-24 border-4 border-green-600/40 border-t-green-500 rounded-full mx-auto" />
+              <motion.p className="preloader-text text-green-400 font-mono text-2xl tracking-[0.3em] mt-6">
                 FARMbid
               </motion.p>
             </div>
@@ -287,7 +287,7 @@ export default function HomePage() {
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
         {/* Gradient orbs */}
         <motion.div
-          className="absolute w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl"
+          className="absolute w-[500px] h-[500px] bg-green-600/15 rounded-full blur-3xl"
           animate={{
             x: [0, 50, 0],
             y: [0, 30, 0]
@@ -296,7 +296,7 @@ export default function HomePage() {
           style={{ left: '5%', top: '10%' }}
         />
         <motion.div
-          className="absolute w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-3xl"
+          className="absolute w-[400px] h-[400px] bg-green-500/10 rounded-full blur-3xl"
           animate={{
             x: [0, -40, 0],
             y: [0, 50, 0]
@@ -305,7 +305,7 @@ export default function HomePage() {
           style={{ right: '10%', top: '30%' }}
         />
         <motion.div
-          className="absolute w-[450px] h-[450px] bg-purple-500/10 rounded-full blur-3xl"
+          className="absolute w-[450px] h-[450px] bg-green-700/10 rounded-full blur-3xl"
           animate={{
             x: [0, 30, 0],
             y: [0, -40, 0]
@@ -318,7 +318,7 @@ export default function HomePage() {
         {[...Array(40)].map((_, i) => (
           <motion.div
             key={`bg-particle-${i}`}
-            className="particle absolute w-1.5 h-1.5 bg-emerald-400/30 rounded-full"
+            className="particle absolute w-1.5 h-1.5 bg-green-400/40 rounded-full"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -342,7 +342,7 @@ export default function HomePage() {
       </div>
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-40 backdrop-blur-2xl bg-slate-950/70 border-b border-white/5">
+      <nav className="fixed top-0 left-0 right-0 z-40 backdrop-blur-2xl bg-black/70 border-b border-green-400/10">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -351,12 +351,12 @@ export default function HomePage() {
             className="flex items-center gap-3"
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl blur-md opacity-60" />
-              <div className="relative bg-gradient-to-br from-emerald-500 to-teal-600 p-2.5 rounded-xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-green-600 to-green-500 rounded-xl blur-md opacity-70" />
+              <div className="relative bg-gradient-to-br from-green-600 to-green-500 p-2.5 rounded-xl">
                 <Leaf className="w-7 h-7 text-white" />
               </div>
             </div>
-            <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-green-400 via-green-300 to-green-200 bg-clip-text text-transparent">
               FarmBid
             </span>
           </motion.div>
@@ -367,10 +367,10 @@ export default function HomePage() {
             transition={{ duration: 0.8, delay: 1.2 }}
             className="hidden md:flex items-center gap-8"
           >
-            <a href="#features" className="text-gray-300 hover:text-white transition-colors text-sm font-medium tracking-wide">Features</a>
-            <a href="#stats" className="text-gray-300 hover:text-white transition-colors text-sm font-medium tracking-wide">Impact</a>
-            <a href="#testimonials" className="text-gray-300 hover:text-white transition-colors text-sm font-medium tracking-wide">Stories</a>
-            <Button size="sm" className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border-0 font-medium">
+            <a href="#features" className="text-gray-300 hover:text-green-300 transition-colors duration-300 text-sm font-medium tracking-wide">Features</a>
+            <a href="#stats" className="text-gray-300 hover:text-green-300 transition-colors duration-300 text-sm font-medium tracking-wide">Impact</a>
+            <a href="#testimonials" className="text-gray-300 hover:text-green-300 transition-colors duration-300 text-sm font-medium tracking-wide">Stories</a>
+            <Button size="sm" className="bg-gradient-to-r from-green-700 to-green-600 hover:from-green-600 hover:to-green-500 text-white border-0 font-medium transition-all duration-300 hover:shadow-lg hover:shadow-green-500/40">
               Get Started
             </Button>
           </motion.div>
@@ -390,7 +390,7 @@ export default function HomePage() {
             transition={{ duration: 1, delay: 1.5 }}
             className="mb-12 inline-block"
           >
-            <Badge className="px-6 py-3 text-sm font-semibold bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border border-emerald-500/40 text-emerald-300 backdrop-blur-xl">
+            <Badge className="px-6 py-3 text-sm font-semibold bg-gradient-to-r from-green-900/40 to-green-800/40 border border-green-500/40 text-green-300 backdrop-blur-xl hover:bg-green-900/60 transition-all duration-300">
               <Sparkles className="w-4 h-4 mr-2" />
               🔗 Powered by Polygon Blockchain
             </Badge>
@@ -412,7 +412,7 @@ export default function HomePage() {
                 style={{
                   background: i % 2 === 0
                     ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-                    : 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+                    : 'linear-gradient(135deg, #34d399 0%, #10b981 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -432,7 +432,7 @@ export default function HomePage() {
             className="hero-subtitle text-2xl md:text-4xl text-gray-300 mb-16 max-w-5xl mx-auto leading-relaxed font-light"
           >
             The world's first agricultural marketplace where{' '}
-            <span className="font-bold text-transparent bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text">
+            <span className="font-bold text-transparent bg-gradient-to-r from-green-400 via-green-300 to-green-200 bg-clip-text">
               AI quality assessment meets smart contract escrow
             </span>{' '}
             for truly transparent trade.
@@ -452,7 +452,7 @@ export default function HomePage() {
             >
               <Button
                 size="lg"
-                className="px-12 py-7 text-lg font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:via-teal-500 hover:to-cyan-500 shadow-2xl hover:shadow-emerald-500/60 border-0 relative overflow-hidden group"
+                className="px-12 py-7 text-lg font-bold bg-gradient-to-r from-green-700 via-green-600 to-green-500 hover:from-green-600 hover:via-green-500 hover:to-green-400 shadow-2xl hover:shadow-green-500/60 border-0 relative overflow-hidden group transition-all duration-300"
               >
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
@@ -473,7 +473,7 @@ export default function HomePage() {
               <Button
                 variant="outline"
                 size="lg"
-                className="px-12 py-7 text-lg font-semibold border-2 border-white/40 text-white hover:bg-white hover:text-slate-950 backdrop-blur-md transition-all duration-300 group"
+                className="px-12 py-7 text-lg font-semibold border-2 border-green-400/50 text-white hover:bg-green-500/20 hover:text-white hover:border-green-400 backdrop-blur-md transition-all duration-300 group hover:shadow-lg hover:shadow-green-500/30"
               >
                 <BarChart3 className="w-7 h-7 mr-3 group-hover:rotate-12 transition-transform" />
                 <span>Watch Demo</span>
@@ -494,7 +494,7 @@ export default function HomePage() {
                 top: `${20 + (i % 2) * 60}%`
               }}
             >
-              <Leaf className="w-32 h-32 text-emerald-500/30" />
+              <Leaf className="w-32 h-32 text-green-500/30" />
             </motion.div>
           ))}
         </div>
@@ -513,7 +513,7 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-20"
           >
-            <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-cyan-900/50 to-blue-900/50 border border-cyan-500/40 text-cyan-300 backdrop-blur-xl">
+            <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-green-900/40 to-green-800/40 border border-green-500/40 text-green-300 backdrop-blur-xl hover:bg-green-900/60 transition-all duration-300">
               📊 Real-Time Platform Metrics
             </Badge>
             <h2 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
@@ -604,7 +604,7 @@ export default function HomePage() {
       {/* Features Section */}
       <section
         ref={featuresRef}
-        className="py-32 px-4 relative z-20 bg-gradient-to-b from-transparent via-slate-900/50 to-transparent"
+        className="py-32 px-4 relative z-20 bg-gradient-to-b from-transparent via-green-950/20 to-transparent"
       >
         <div className="max-w-7xl mx-auto relative">
           <motion.div
@@ -614,7 +614,7 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-20"
           >
-            <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-purple-900/50 via-pink-900/50 to-rose-900/50 border border-purple-500/40 text-purple-300 backdrop-blur-xl">
+            <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-green-900/40 via-green-800/40 to-green-700/40 border border-green-500/40 text-green-300 backdrop-blur-xl hover:bg-green-900/60 transition-all duration-300">
               ✨ Revolutionary Features
             </Badge>
             <h2 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
@@ -706,7 +706,7 @@ export default function HomePage() {
         ref={testimonialsRef}
         className="py-32 px-4 relative z-20 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-950/20 via-slate-950 to-rose-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-br from-green-950/15 via-black to-green-950/15" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
@@ -716,7 +716,7 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-20"
           >
-            <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-amber-900/50 to-orange-900/50 border border-amber-500/40 text-amber-300 backdrop-blur-xl">
+            <Badge className="mb-6 px-6 py-3 bg-gradient-to-r from-green-900/40 to-green-800/40 border border-green-500/40 text-green-300 backdrop-blur-xl hover:bg-green-900/60 transition-all duration-300">
               ⭐ Real Stories
             </Badge>
             <h2 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
@@ -737,10 +737,10 @@ export default function HomePage() {
                 transition={{ delay: index * 0.2, duration: 1, ease: "easeOutExpo" }}
                 className="testimonial-card"
               >
-                <Card className="h-full border border-white/10 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-2xl hover:from-white/10 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-500 group overflow-hidden relative">
+                <Card className="h-full border border-white/10 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-2xl hover:from-white/10 hover:shadow-2xl hover:shadow-green-500/15 transition-all duration-500 group overflow-hidden relative">
                   {/* Top accent line */}
                   <motion.div
-                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500"
+                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-500 via-green-400 to-green-300"
                     initial={{ scaleX: 0 }}
                     whileHover={{ scaleX: 1 }}
                     transition={{ duration: 0.5 }}
@@ -767,16 +767,16 @@ export default function HomePage() {
                           animate={{ scale: 1, rotate: 0 }}
                           transition={{ delay: 0.6 + i * 0.1, type: "spring", stiffness: 300 }}
                         >
-                          <Star className="w-6 h-6 text-amber-400 fill-current" />
+                          <Star className="w-6 h-6 text-green-400 fill-current" />
                         </motion.div>
                       ))}
                     </motion.div>
 
                     {/* Quote */}
                     <blockquote className="text-gray-200 mb-8 text-lg leading-relaxed font-light relative z-10">
-                      <span className="text-5xl text-amber-500/30 mr-2 font-serif font-bold">"</span>
+                      <span className="text-5xl text-green-500/30 mr-2 font-serif font-bold">"</span>
                       {testimonial.content}
-                      <span className="text-5xl text-amber-500/30 ml-2 font-serif font-bold">"</span>
+                      <span className="text-5xl text-green-500/30 ml-2 font-serif font-bold">"</span>
                     </blockquote>
 
                     {/* Author */}
@@ -788,7 +788,7 @@ export default function HomePage() {
                         transition={{ delay: 0.4, type: "spring" }}
                         className="relative"
                       >
-                        <div className="absolute -inset-2 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full blur-lg opacity-40 group-hover:opacity-70 transition-opacity duration-500" />
+                        <div className="absolute -inset-2 bg-gradient-to-r from-green-500 to-green-400 rounded-full blur-lg opacity-40 group-hover:opacity-70 transition-opacity duration-500" />
                         <img
                           src={testimonial.avatar}
                           alt={testimonial.name}
@@ -807,7 +807,7 @@ export default function HomePage() {
                   </CardContent>
 
                   {/* Bottom glow */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-gradient-to-br from-amber-500/10 to-orange-500/10 blur-3xl opacity-0 group-hover:opacity-60 transition-opacity duration-500" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-gradient-to-br from-green-500/10 to-green-400/10 blur-3xl opacity-0 group-hover:opacity-60 transition-opacity duration-500" />
                 </Card>
               </motion.div>
             ))}
@@ -821,7 +821,7 @@ export default function HomePage() {
         className="py-32 px-4 relative z-20 overflow-hidden"
       >
         {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-600 via-teal-700 to-cyan-600" />
+        <div className="absolute inset-0 bg-gradient-to-br from-green-700 via-green-800 to-green-600" />
         <motion.div
           className="absolute inset-0 opacity-30"
           animate={{
@@ -874,7 +874,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <Badge className="mb-8 px-6 py-3 bg-white/15 border border-white/30 text-white backdrop-blur-xl text-sm font-semibold">
+              <Badge className="mb-8 px-6 py-3 bg-white/15 border border-white/30 text-white backdrop-blur-xl text-sm font-semibold hover:bg-white/20 transition-all duration-300">
                 🚀 Join 10,000+ Farmers & Buyers
               </Badge>
             </motion.div>
@@ -883,7 +883,7 @@ export default function HomePage() {
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-black mb-8 text-white leading-tight">
               Ready to Transform<br />
               <motion.span
-                className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-300 to-orange-300"
+                className="text-transparent bg-clip-text bg-gradient-to-r from-green-300 via-green-200 to-green-100"
                 animate={{
                   backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
                 }}
@@ -917,7 +917,7 @@ export default function HomePage() {
               >
                 <Button
                   size="lg"
-                  className="px-12 py-8 text-lg font-bold bg-white text-emerald-700 hover:bg-gray-50 shadow-2xl hover:shadow-white/40 border-0 relative overflow-hidden group"
+                  className="px-12 py-8 text-lg font-bold bg-white text-green-700 hover:bg-gray-50 shadow-2xl hover:shadow-white/40 border-0 relative overflow-hidden group transition-all duration-300"
                 >
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent"
@@ -936,7 +936,7 @@ export default function HomePage() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="px-12 py-8 text-lg font-semibold border-3 border-white text-white hover:bg-white hover:text-emerald-700 transition-all duration-300 backdrop-blur-md group"
+                  className="px-12 py-8 text-lg font-semibold border-3 border-green-300 text-white hover:bg-green-500/20 hover:border-green-200 transition-all duration-300 backdrop-blur-md group hover:shadow-lg hover:shadow-green-500/40"
                 >
                   <TrendingUp className="w-7 h-7 mr-3 group-hover:scale-125 transition-transform" />
                   <span>Start Buying</span>
@@ -964,9 +964,9 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.9 + i * 0.1, duration: 0.5, type: "spring" }}
-                  className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors"
+                  className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-green-400/40 transition-all duration-300"
                 >
-                  <CheckCircle className="w-5 h-5 text-emerald-300" />
+                  <CheckCircle className="w-5 h-5 text-green-300" />
                   <span className="font-medium text-sm md:text-base text-white">{item.text}</span>
                 </motion.div>
               ))}
@@ -1025,7 +1025,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-16 px-4 bg-gradient-to-b from-slate-900 to-black relative z-20 border-t border-white/5">
+      <footer className="py-16 px-4 bg-gradient-to-b from-green-950/20 to-black relative z-20 border-t border-green-400/10">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1038,12 +1038,12 @@ export default function HomePage() {
               <div className="col-span-1 md:col-span-2">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl blur-lg opacity-60" />
-                    <div className="relative bg-gradient-to-br from-emerald-500 to-teal-600 p-2.5 rounded-xl">
+                    <div className="absolute inset-0 bg-gradient-to-br from-green-600 to-green-500 rounded-xl blur-lg opacity-70" />
+                    <div className="relative bg-gradient-to-br from-green-600 to-green-500 p-2.5 rounded-xl">
                       <Leaf className="w-7 h-7 text-white" />
                     </div>
                   </div>
-                  <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+                  <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-green-400 to-green-300 bg-clip-text text-transparent">
                     FarmBid
                   </span>
                 </div>

@@ -10,15 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+          "bg-primary text-primary-foreground shadow hover:bg-primary/90 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 transition-all duration-300",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-background shadow-sm hover:bg-green-500/10 hover:text-accent-foreground hover:border-green-400/60 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/20",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-secondary text-secondary-foreground shadow-sm hover:bg-green-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/30",
+        ghost: "hover:bg-green-500/10 hover:text-accent-foreground transition-all duration-300 hover:shadow-md hover:shadow-green-500/20",
+        link: "text-primary underline-offset-4 hover:underline transition-colors duration-300",
+        glass: "backdrop-blur-md bg-green-500/20 border border-green-300/30 text-primary-foreground hover:bg-green-500/40 hover:border-green-300/60 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/30 hover:translate-y-[-2px]",
       },
       size: {
         default: "h-9 px-4 py-2",

@@ -35,7 +35,7 @@ import {
   ArrowUpRight, ArrowDownRight, Send, Mic, Image as ImageIcon,
   Phone, MoreVertical, Check, Copy, Filter, RefreshCw, Truck,
   FileText, CreditCard, Building2, Star, Award, Zap, Globe, Lock,
-  LogOut, User, Fingerprint, Receipt, Handshake, PackageCheck
+  LogOut, User, Fingerprint, Receipt, Handshake, PackageCheck, Coins, History
 } from 'lucide-react'
 
 // WhatsApp demo messages
@@ -610,6 +610,7 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
   const [upiUri, setUpiUri] = useState('')
   const [newBalanceAfterPayment, setNewBalanceAfterPayment] = useState(0)
   const [initialBalance, setInitialBalance] = useState(0)
+  const hasPaid = useRef(false)
   const API_URL = typeof window !== 'undefined' 
     ? (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3001/api' 
@@ -621,35 +622,8 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
 
   const methods = [
     { id: 'razorpay', name: 'Secure Razorpay Checkout', isImage: true, imgSrc: 'https://razorpay.com/assets/razorpay-logo.svg' },
-    { id: 'gpay', name: 'Google Pay / UPI QR', isImage: true, imgSrc: 'https://www.gstatic.com/lamda/images/google_pay_logo_828.png' },
-    { id: 'phonepe', name: 'PhonePe UPI', isImage: true, imgSrc: 'https://www.phonepe.com/en/assets/images/logo.svg' },
   ]
 
-  // Auto-confirm when user returns from payment app
-  useEffect(() => {
-    const handleVisibility = () => {
-      if (document.visibilityState === 'visible' && paymentPhase === 'processing' && !isVerifying) {
-        setTimeout(() => {
-          const btn = document.getElementById('auto-confirm-btn')
-          if (btn) btn.click()
-        }, 1500)
-      }
-    }
-    document.addEventListener('visibilitychange', handleVisibility)
-    return () => document.removeEventListener('visibilitychange', handleVisibility)
-  }, [paymentPhase, isVerifying])
-
-  const generateUpiUri = (amount) => {
-    const formattedAmount = Number(amount).toFixed(2);
-    // Extremely simplified URI for maximum compatibility (some apps reject long TRs or custom Notes)
-    const params = [
-      `pa=9019808476-2@ybl`,
-      `pn=${encodeURIComponent('FarmBid')}`,
-      `am=${formattedAmount}`,
-      `cu=INR`
-    ].join('&')
-    return `upi://pay?${params}`
-  }
 
     // Advanced Sanitization for Razorpay (Targeting 10-digit Indian Mobile)
     const sanitizedPhone = useMemo(() => {
@@ -670,125 +644,29 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
     if (!amount || amount <= 0) return toast.error('Please enter a valid amount');
     setIsVerifying(true);
     try {
-      const token = localStorage.getItem('farmbid_token');
-      const res = await fetch(`${API_URL}/payments/create-order`, {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ amount })
-      });
-      const data = await res.json();
-      console.log('Razorpay Order Created:', data);
-      if (!data.success) {
-        setIsVerifying(false);
-        console.error('Razorpay initiation failed:', data);
-        return toast.error(`Initiation failed: ${data.message || data.error || 'Server error'}`);
-      }
-
-      if (window.Razorpay) {
-        openCheckout();
-        return;
-      }
-
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.async = true;
-      script.onload = openCheckout;
-      document.body.appendChild(script);
-
-      function openCheckout() {
-        onClose(); // Close the shadcn Dialog to prevent focus trap blocking Razorpay
-        console.log('Opening Razorpay Checkout for Order:', data.orderId);
-        const rzp = new window.Razorpay({
-          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_SZlp7uSKnjrnRE',
-          amount: amount * 100,
-          currency: 'INR',
-          name: 'FarmBid',
-          description: `Wallet Top-up: ₹${amount}`,
-          order_id: data.orderId,
-          handler: async (resp) => {
-            try {
-              const token = localStorage.getItem('farmbid_token');
-              const vres = await fetch(`${API_URL}/payments/verify-payment`, {
-                method: 'POST',
-                headers: { 
-                  'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({ 
-                  amount, 
-                  razorpay_order_id: resp.razorpay_order_id, 
-                  razorpay_payment_id: resp.razorpay_payment_id, 
-                  razorpay_signature: resp.razorpay_signature 
-                })
-              });
-              const vdata = await vres.json();
-              if (vdata.success) {
-                setNewBalanceAfterPayment(vdata.balance);
-                setPaymentPhase('success');
-                onConfirm(vdata.balance);
-              } else {
-                toast.error('Verification failed: ' + (vdata.message || 'Unknown error'));
-              }
-            } catch (e) {
-              toast.error('Server connection error during verification.');
-            } finally {
-              setIsVerifying(false);
-            }
-          },
-          modal: { ondismiss: () => setIsVerifying(false), escape: false },
-          prefill: { 
-            name: user.name || 'FarmBid User',
-            contact: contactNum,
-            email: emailAddr
-          },
-          theme: { color: '#16a34a' }
-        });
-        rzp.open();
-      };
+      // The original working method: Redirect to the static Razorpay page
+      // and then poll for balance update
+      const paymentLink = `https://razorpay.me/@sachin2844`;
+      window.open(paymentLink, '_blank');
+      setPaymentPhase('processing');
     } catch (e) {
       toast.error('Error starting payment process.');
+    } finally {
       setIsVerifying(false);
     }
   }
 
   const handlePayClick = () => {
     if (isVerifying) return
-
-    if (method === 'razorpay' || method === 'card') {
-      handleRazorpay()
-      return
-    }
-
-    // PhonePe and Google Pay — show QR scanner
-    const uri = generateUpiUri(amount)
-    setUpiUri(uri)
-
-    if (isMobile) {
-      window.location.href = uri
-      setPaymentPhase('processing')
-    } else {
-      setPaymentPhase('scanner')
-    }
+    handleRazorpay()
   }
-
-  const handleReset = () => {
-    if (isVerifying) return
-    setPaymentPhase('select')
-    setUpiUri('')
-  }
-
-  const hasPaid = useRef(false)
 
   const handleManualConfirm = async () => {
-    // Guard against double-firing (e.g. both visibilitychange + manual click)
     if (isVerifying || hasPaid.current) return
     hasPaid.current = true
     setIsVerifying(true)
     try {
-      const token = localStorage.getItem('farmbid_token') || localStorage.getItem('token')
+      const token = localStorage.getItem('farmbid_token')
       const response = await fetch(`${API_URL}/wallet/topup`, {
         method: 'POST',
         headers: {
@@ -797,7 +675,7 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
         },
         body: JSON.stringify({
           amount,
-          paymentMethod: method,
+          paymentMethod: 'razorpay_link',
           referenceId: txRef
         })
       })
@@ -808,28 +686,24 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
         onConfirm(data.newBalance)
       } else {
         toast.error(data.error || 'Failed to update wallet balance')
-        hasPaid.current = false // Allow retry
+        hasPaid.current = false
       }
     } catch (e) {
       toast.error('Connection error. Please try again.')
-      hasPaid.current = false // Allow retry
+      hasPaid.current = false
     } finally {
       setIsVerifying(false)
     }
   }
 
-  // UPI Polling for "Auto Redirect"
   useEffect(() => {
     let interval;
-    if (isOpen && paymentPhase === 'scanner' && userId) {
-      // First, get initial balance if not set
+    if (isOpen && paymentPhase === 'processing' && userId) {
       const fetchInitial = async () => {
         try {
-          const res = await fetch(`${API_URL}/stats/buyer/${userId}`);
+          const res = await fetch(`${API_URL}/wallet/balance?userId=${userId}`);
           const data = await res.json();
-          if (data.success) {
-            setInitialBalance(data.stats.walletBalance);
-          }
+          if (data.success) setInitialBalance(data.balance);
         } catch (e) {}
       };
       
@@ -837,87 +711,57 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
 
       interval = setInterval(async () => {
         try {
-          const res = await fetch(`${API_URL}/stats/buyer/${userId}`);
+          const res = await fetch(`${API_URL}/wallet/balance?userId=${userId}`);
           const data = await res.json();
-          if (data.success && data.stats.walletBalance > initialBalance) {
-            setNewBalanceAfterPayment(data.stats.walletBalance);
+          if (data.success && data.balance > initialBalance) {
+            setNewBalanceAfterPayment(data.balance);
             setPaymentPhase('success');
-            onConfirm(data.stats.walletBalance);
+            onConfirm(data.balance);
             clearInterval(interval);
           }
         } catch (e) {}
-      }, 3000);
+      }, 5000);
     }
     return () => clearInterval(interval);
   }, [isOpen, paymentPhase, userId, initialBalance]);
 
+
   return (
     <Dialog open={isOpen} onOpenChange={(v) => !v && !isVerifying && paymentPhase !== 'success' && onClose()}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent 
+        className="sm:max-w-md"
+        onInteractOutside={(e) => {
+          if (isVerifying || paymentPhase === 'processing') e.preventDefault();
+        }}
+        onPointerDownOutside={(e) => {
+          if (isVerifying || paymentPhase === 'processing') e.preventDefault();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>
-            {paymentPhase === 'success' ? 'Payment Complete ✓' : paymentPhase === 'scanner' ? 'Scan to Pay' : paymentPhase === 'processing' ? 'Processing Payment' : 'Add Funds to Wallet'}
+            {paymentPhase === 'success' ? 'Payment Complete ✓' : paymentPhase === 'processing' ? 'Processing Payment' : 'Add Funds to Wallet'}
           </DialogTitle>
           <DialogDescription>
             {paymentPhase === 'success'
               ? 'Your wallet has been topped up successfully.'
-              : paymentPhase === 'scanner'
-                ? `Scan with PhonePe or GPay to pay ${formatINR(amount || 0)}`
-                : paymentPhase === 'processing'
-                  ? 'Complete the payment in the app and return here.'
-                  : `Choose a payment method to add ${formatINR(amount || 0)} to your wallet.`}
+              : paymentPhase === 'processing'
+                ? 'Complete the payment in the secure window.'
+                : `Add ${formatINR(amount || 0)} to your wallet via Razorpay.`}
           </DialogDescription>
         </DialogHeader>
 
         <div className="py-4">
           {paymentPhase === 'select' && (
-            <div className={`grid ${methods.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-4`}>
-              {methods.map((m) => (
-                <div
-                  key={m.id}
-                  className={`flex flex-col items-center justify-center p-4 border rounded-xl cursor-pointer transition-all ${method === m.id ? 'border-primary bg-primary/10 ring-2 ring-primary/20' : 'hover:bg-muted'}`}
-                  onClick={() => setMethod(m.id)}
-                >
-                  <div className="h-10 flex items-center justify-center mb-2 text-primary">
-                    {m.isImage ? <img src={m.imgSrc} alt={m.name} className="max-h-8 max-w-[100px] object-contain" /> : m.icon}
-                  </div>
-                  <div className="font-semibold text-sm text-center">{m.name}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {paymentPhase === 'scanner' && (
-            <div className="flex flex-col items-center justify-center space-y-4 py-4">
-              <div className="bg-white p-4 rounded-xl shadow-lg border-2 border-primary/20">
-                <img 
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`} 
-                  alt="Scan to Pay via UPI" 
-                  className="w-[220px] h-[220px] rounded object-contain" 
-                  onLoad={() => console.log('Dynamic QR Loaded for:', upiUri)}
-                />
-              </div>
-              <div className="text-center space-y-1">
-                <Badge variant="outline" className="animate-pulse">
-                  <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
-                  Waiting for scan...
-                </Badge>
-                <p className="text-xs text-muted-foreground">Open PhonePe or Google Pay and scan</p>
-              </div>
+            <div className="flex flex-col items-center justify-center p-8 border rounded-xl bg-primary/5">
+              <img src="https://razorpay.com/assets/razorpay-logo.svg" alt="Razorpay" className="h-8 mb-4" />
+              <p className="text-sm text-center text-muted-foreground">You will be redirected to Razorpay for a secure payment experience supporting Cards, UPI, and Netbanking.</p>
             </div>
           )}
 
           {paymentPhase === 'processing' && (
             <div className="flex flex-col items-center justify-center space-y-4 py-8">
-              <div className="relative">
-                <RefreshCw className="h-14 w-14 text-primary animate-spin" />
-              </div>
-              <div className="text-center">
-                <p className="font-semibold">Waiting for payment confirmation...</p>
-                <p className="text-sm text-muted-foreground mt-1">Once you complete payment, your balance will update automatically.</p>
-              </div>
-              {/* Hidden auto-confirm trigger */}
-              <button id="auto-confirm-btn" onClick={handleManualConfirm} className="hidden" />
+              <RefreshCw className="h-10 w-10 text-primary animate-spin" />
+              <p className="font-semibold">Securely processing payment...</p>
             </div>
           )}
 
@@ -940,34 +784,26 @@ const PaymentDialog = ({ isOpen, onClose, amount, onConfirm, userId, userPhone, 
           )}
         </div>
 
-        <DialogFooter className="sm:justify-between gap-3">
+        <DialogFooter>
           {paymentPhase === 'success' ? (
             <Button onClick={onClose} className="w-full bg-green-600 hover:bg-green-700 text-white gap-2">
               <Check className="h-4 w-4" />
               Back to Dashboard
             </Button>
-          ) : paymentPhase === 'scanner' ? (
-            <>
-              <Button variant="ghost" onClick={handleReset} disabled={isVerifying}>Back</Button>
-              <Button onClick={handleManualConfirm} disabled={isVerifying} className="gap-2">
-                {isVerifying ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-                {isVerifying ? 'Processing...' : 'I Have Paid'}
-              </Button>
-            </>
           ) : paymentPhase === 'processing' ? (
             <>
               <Button variant="outline" onClick={onClose} className="flex-1">Cancel</Button>
-              <Button onClick={handleManualConfirm} disabled={isVerifying} className="flex-1 gap-2">
+              <Button onClick={handleManualConfirm} disabled={isVerifying} className="flex-1 gap-2 bg-primary hover:bg-primary/90">
                 {isVerifying ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-                {isVerifying ? 'Processing...' : 'I Have Paid'}
+                {isVerifying ? 'Verifying...' : 'I Have Paid'}
               </Button>
             </>
           ) : (
             <>
-              <Button variant="outline" onClick={onClose} className="flex-1">Cancel</Button>
-              <Button onClick={handlePayClick} className="flex-1 gap-2">
-                <ChevronRight className="h-4 w-4" />
-                {method === 'razorpay' || method === 'card' ? 'Continue to Razorpay' : `Pay ${formatINR(amount || 0)}`}
+              <Button variant="outline" onClick={onClose} disabled={isVerifying} className="flex-1">Cancel</Button>
+              <Button onClick={handlePayClick} disabled={isVerifying} className="flex-1 gap-2">
+                {isVerifying ? <RefreshCw className="h-4 w-4 animate-spin" /> : <ChevronRight className="h-4 w-4" />}
+                {isVerifying ? 'Redirecting...' : `Pay ${formatINR(amount || 0)}`}
               </Button>
             </>
           )}
